@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: Spring AI
+  h2:
+    console:
+      enabled: true
+  datasource:
+    url: jdbc:h2:mem:test
+
+  ai:
+    model:
+      chat: google-genai
+    google:
+      genai:
+        api-key: { GEMINI_API_KEY }
+        chat:
+          options:
+            model: gemini-2.5-flash
