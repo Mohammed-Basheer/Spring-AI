@@ -15,17 +15,21 @@ public class DatabaseTools {
     JdbcTemplate jdbcTemplate;
 
     @Tool(description = """
-    Execute SQL query on the database
+    Execute SQL query on the database and return both the query and results.
+    The AI can use this information to answer the user's question appropriately:
+    - show the SQL query in response only if user asks for it,
+    - If user asks for results/answer, show them the data
     Database schema:
-        Table: users
+        Table: employee
         Columns:
         id INT
         name VARCHAR
         experience INT
         department VARCHAR
         salary INT""")
-    public List<Map<String, Object>> runQuery(String sql) {
-        return jdbcTemplate.queryForList(sql);
+    public String executeQuery(String sql) {
+        List<Map<String, Object>> results = jdbcTemplate.queryForList(sql);
+        return "QUERY: " + sql + "\nRESULTS: " + results;
     }
 
 

@@ -6,13 +6,17 @@ spring:
       enabled: true
   datasource:
     url: jdbc:h2:mem:test
-
   ai:
-    model:
-      chat: google-genai
+    openai:
+      api-key: ${GH_TOKEN}
+      base-url: https://models.github.ai/inference
+      chat:
+        options:
+          model: gpt-4.1
     google:
       genai:
-        api-key: { GEMINI_API_KEY }
+        api-key: ${GEMINI_API_KEY}
         chat:
           options:
             model: gemini-2.5-flash
+
